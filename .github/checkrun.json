@@ -1,0 +1,1 @@
+{"name":"Cycode","status":"completed","conclusion":"neutral","output":{"title":"⚠ SAST scan incomplete - results not enforced","summary":"The **SAST** scan could not complete (scanner timeout), so its findings were not evaluated and this PR is not blocked.\n\n| Scan | Result |\n|---|---|\n| Secrets | ✅ No violations |\n| SCA | ✅ No violations |\n| SAST | ⚠️ Did not complete |"}}

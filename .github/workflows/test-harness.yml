@@ -1,0 +1,16 @@
+name: test-harness
+on: pull_request
+permissions:
+  checks: write
+  contents: read
+jobs:
+  post:
+    name: test-harness (posts the Cycode check run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: jq --arg sha "$SHA" '.head_sha=$sha' .github/checkrun.json | gh api "repos/$REPO/check-runs" --input -
